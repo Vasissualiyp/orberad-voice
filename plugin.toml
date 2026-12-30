@@ -1,0 +1,41 @@
+manifest = 1
+id = "voice"
+name = "Voice"
+version = "0.1.0"
+description = "Dictate into message boxes and let other plugins turn speech into text and text into speech."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.12,<2"
+
+[optional]
+
+[python]
+dependencies = []
+
+[system]
+commands = [
+  { name = "a command-line audio player", reason = "only for `actl voice say --play` (set [plugins.voice] player)", optional = true },
+]
+services = [
+  { name = "speech-to-text: own OpenAI-shaped server (stt_url) or a provider key (stt_provider)", reason = "turns dictated audio into text; without it there is no microphone", optional = true },
+  { name = "text-to-speech: own OpenAI-shaped server (tts_url) or a provider key (tts_provider)", reason = "speaks text for other plugins (voice.tts, voice.speaker)", optional = true },
+]
+
+[uses]
+network = [
+  "recorded audio, language, prompt: POST to stt_url or to OpenAI, Groq, Deepgram or ElevenLabs (stt_provider)",
+  "text to speak (redacted): POST to tts_url or to Deepgram or ElevenLabs (tts_provider)",
+  "Deepgram requests carry mip_opt_out=true unless deepgram_model_improvement = true",
+  "nothing until one is chosen; no fallback; no redirects; proxies from the environment are ignored",
+]
+files = [
+  "reads the key files named by stt_key_file / tts_key_file (must be 0600 or 0400)",
+  "writes only the file named by `actl voice say -o FILE`; stores nothing else",
+]
+programs = [
+  "the argv of [plugins.voice] player, only for `actl voice say --play`",
+]
+
+[entry]
+python = "actl_voice:contributor"

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { rmsDb, speechHeard, utteranceEnd } from '../../src/actl_voice/static/logic/levels.js';
+import { rmsDb, speechHeard, utteranceEnd } from '../../src/orberad_voice/static/logic/levels.js';
 
 const ticks = (db, ms) => Array(ms / 100).fill(db);
 const quiet = (ms) => ticks(-70, ms);

@@ -112,7 +112,7 @@ const BY_STATUS = {
 };
 
 // the server's words (providers.HERE and NEARBY) for an address that is not a remote host
-const HERE = 'the computer that runs agentctl';
+const HERE = 'the computer that runs Orberad';
 const NEARBY = 'your own network';
 
 /** The microphone's title; `destination` is the server's word for where the audio goes. */

@@ -1,10 +1,10 @@
 // Fakes of everything the services get injected: a clock, the microphone, MediaRecorder,
 // AudioContext, the document, core's sdk and the transport. No real browser, no network.
 
-import { createDeviceSettings } from '../../src/actl_voice/static/services/devicesettings.js';
-import { createGestures } from '../../src/actl_voice/static/services/gestures.js';
-import { createRecorder } from '../../src/actl_voice/static/services/recorder.js';
-import { createStatus } from '../../src/actl_voice/static/services/status.js';
+import { createDeviceSettings } from '../../src/orberad_voice/static/services/devicesettings.js';
+import { createGestures } from '../../src/orberad_voice/static/services/gestures.js';
+import { createRecorder } from '../../src/orberad_voice/static/services/recorder.js';
+import { createStatus } from '../../src/orberad_voice/static/services/status.js';
 import { FRAME_MS } from './synth.mjs';
 
 /** Let promises that are ready run to their end. */

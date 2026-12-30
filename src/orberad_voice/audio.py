@@ -5,7 +5,7 @@ from __future__ import annotations
 import secrets
 from collections.abc import Mapping
 
-from actl_voice.errors import VoiceError
+from orberad_voice.errors import VoiceError
 
 MIN_BYTES = 1000
 

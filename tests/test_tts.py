@@ -1,11 +1,11 @@
 from __future__ import annotations
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock
+from orberad.kernel.clock import FakeClock
 
-from actl_voice.errors import VoiceError
-from actl_voice.testing import TTS_PATH, FakeSpeechServer
 from fakeservers import clients, closed_port_url, section
+from orberad_voice.errors import VoiceError
+from orberad_voice.testing import TTS_PATH, FakeSpeechServer
 
 SENTENCE = "the quick test sentence"
 
@@ -102,7 +102,7 @@ def test_down_refuses_without_a_request(server) -> None:
 def test_off_and_busy(server) -> None:
     assert _code(clients({})[1]) == "off"
     loaded = clients(section(server))[1].loaded
-    from actl_voice.tts import TtsClient
+    from orberad_voice.tts import TtsClient
 
     tts = TtsClient(slot_wait_s=0)
     tts.configure(loaded)

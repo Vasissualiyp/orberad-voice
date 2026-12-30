@@ -5,9 +5,9 @@ import email.policy
 
 import pytest
 
-from actl_voice import audio
-from actl_voice.errors import VoiceError
-from actl_voice.testing import (
+from orberad_voice import audio
+from orberad_voice.errors import VoiceError
+from orberad_voice.testing import (
     FakeStt,
     FakeTts,
     bursts_wav,

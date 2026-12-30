@@ -8,8 +8,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from actl_voice import providers
-from actl_voice.config import VoiceConfig
+from orberad_voice import providers
+from orberad_voice.config import VoiceConfig
 
 
 def _file_only(kind: str, default: Any, title: str, description: str) -> dict[str, Any]:
@@ -106,7 +106,7 @@ FILE_ONLY: dict[str, Any] = {
         "array", [], "Phrases to drop", "More phrases to drop from transcripts."
     ),
     "player": _file_only(
-        "array", [], "Audio player", "Program that plays audio for `actl voice say --play`."
+        "array", [], "Audio player", "Program that plays audio for `orberad voice say --play`."
     ),
 }
 

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { createSpeaker } from '../../src/actl_voice/static/services/speaker.js';
-import { createStatus } from '../../src/actl_voice/static/services/status.js';
+import { createSpeaker } from '../../src/orberad_voice/static/services/speaker.js';
+import { createStatus } from '../../src/orberad_voice/static/services/status.js';
 import { createMedia, createSdk, createTransport, settle } from './fakes.mjs';
 
 async function rig(state = { stt: false, tts: true }) {

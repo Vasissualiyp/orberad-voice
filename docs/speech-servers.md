@@ -3,7 +3,7 @@
 Speech to text and text to speech are set up separately. Each is either `custom` (the default: a
 server at an address you give, off while the address is empty) or a hosted provider. Nothing ever
 falls back from one to the other: when the chosen one fails, you are told. The microphone's title
-and the Settings page say where the audio goes: "the computer that runs agentctl", "your own
+and the Settings page say where the audio goes: "the computer that runs Orberad", "your own
 network" (an address that is not public), or the host name, with the provider's name when it is
 the preset's own address. These words come from the address alone; a host name is never looked up.
 On a phone, which shows no title, the recording line names a remote place ("to OpenAI").

@@ -1,4 +1,4 @@
-"""`actl voice`: try the configured speech servers by hand."""
+"""`orberad voice`: try the configured speech servers by hand."""
 
 from __future__ import annotations
 
@@ -10,9 +10,9 @@ import subprocess
 import sys
 from typing import Any, TextIO
 
-from actl_voice import providers
-from actl_voice.errors import VoiceError
-from actl_voice.testing import tone_wav
+from orberad_voice import providers
+from orberad_voice.errors import VoiceError
+from orberad_voice.testing import tone_wav
 
 SENTENCE = "the quick test sentence"
 NO_PLAYER = "set [plugins.voice] player to a program that plays audio from stdin"
@@ -198,7 +198,7 @@ class VoiceCommand:
         if args.json:
             line = json.dumps({"error": failed.message, "code": failed.code})
         else:
-            line = f"actl voice: {failed.message}"
+            line = f"orberad voice: {failed.message}"
         print(line, file=sys.stderr)
         return failed.status
 

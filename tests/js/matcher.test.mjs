@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { keysOf, match, normalise } from '../../src/actl_voice/static/logic/matcher.js';
+import { keysOf, match, normalise } from '../../src/orberad_voice/static/logic/matcher.js';
 
 test('normalise', () => {
   assert.equal(normalise('  Yes, DO it!  '), 'yes do it');

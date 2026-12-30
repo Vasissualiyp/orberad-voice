@@ -2,7 +2,7 @@
 // ScriptProcessor where there is no worklet. Nothing is recorded here.
 
 const SIZE = 512;
-const WORKLET = 'actl-voice-frames';
+const WORKLET = 'orberad-voice-frames';
 
 async function worklet(context, workletUrl, onFrame, WorkletNode) {
   await context.audioWorklet.addModule(workletUrl);

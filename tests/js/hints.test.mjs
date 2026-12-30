@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { createDeviceSettings } from '../../src/actl_voice/static/services/devicesettings.js';
+import { createDeviceSettings } from '../../src/orberad_voice/static/services/devicesettings.js';
 import {
   createMedia,
   createRig,

@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 
 import pytest
-from agentctl_core.testing import browser, web
+from orberad.testing import browser, web
 from playwright.sync_api import expect, sync_playwright
 
 from . import audio
@@ -25,7 +25,7 @@ pytestmark = pytest.mark.e2e
 def test_where_speech_goes(
     speech, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, size: str, theme: str
 ) -> None:
-    home = configure(Path(os.environ["ACTL_HOME"]), speech)
+    home = configure(Path(os.environ["ORBERAD_HOME"]), speech)
     config = home / "config" / "config.toml"
     lines = config.read_text().replace(f'tts_url = "{speech.url_tts}"\n', "")
     config.write_text(lines + 'tts_provider = "elevenlabs"\ntts_key_env = "MADE_UP_KEY"\n')
@@ -44,14 +44,14 @@ def test_where_speech_goes(
             page.goto(f"{server.url}app/new")
             mic = page.locator(".voice-mic")
             expect(mic).to_have_attribute(
-                "title", "Dictate (v): audio stays on the computer that runs agentctl"
+                "title", "Dictate (v): audio stays on the computer that runs Orberad"
             )
             mic.hover()
             shoot(found, f"{size}-{theme}-hint")
 
             page.goto(f"{server.url}app/settings#voice")
             part = page.locator('form.setting-part[data-owner="voice"]')
-            expect(part).to_contain_text("Dictated audio stays on the computer that runs agentctl.")
+            expect(part).to_contain_text("Dictated audio stays on the computer that runs Orberad.")
             expect(part).to_contain_text(
                 "Text to be spoken goes to ElevenLabs (api.elevenlabs.io)."
             )

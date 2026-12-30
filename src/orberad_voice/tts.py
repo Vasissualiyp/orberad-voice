@@ -10,15 +10,15 @@ import unicodedata
 from dataclasses import dataclass
 from typing import Any
 
-from agentctl_core.kernel import redact
-from agentctl_core.kernel.clock import SystemClock
+from orberad.kernel import redact
+from orberad.kernel.clock import SystemClock
 
-from actl_voice import http as transport
-from actl_voice import providers
-from actl_voice.config import VoiceConfig
-from actl_voice.errors import VoiceError
-from actl_voice.slots import Busy, PrioritySlots
-from actl_voice.stt import Publish, failure, health_of, send, upstream_error
+from orberad_voice import http as transport
+from orberad_voice import providers
+from orberad_voice.config import VoiceConfig
+from orberad_voice.errors import VoiceError
+from orberad_voice.slots import Busy, PrioritySlots
+from orberad_voice.stt import Publish, failure, health_of, send, upstream_error
 
 MAX_CHARS = 400
 MAX_ANSWER = 2_000_000

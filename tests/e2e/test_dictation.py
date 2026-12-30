@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 import pytest
-from agentctl_core.testing import browser, web
+from orberad.testing import browser, web
 from playwright.sync_api import expect
 
 from . import audio
@@ -170,7 +170,7 @@ def test_leaving_the_chat_stops_the_recording(voice) -> None:
         found.chat()
         found.mic.click()
         expect(found.mic).to_have_attribute("aria-pressed", "true")
-        found.page.evaluate("async () => (await import('@actl/sdk')).nav.go('/app/agents')")
+        found.page.evaluate("async () => (await import('@orberad/sdk')).nav.go('/app/agents')")
         expect(found.mic).to_have_count(0)
         found.page.wait_for_timeout(500)
         assert found.transcriptions() == []
@@ -228,8 +228,8 @@ def test_viewer_sees_no_mic(voice) -> None:
             """async () => {
               const session = await (await fetch('/api/session')).json();
               const answer = await fetch('/api/pair', {method: 'POST', headers: {
-                'content-type': 'application/json', 'x-actl-csrf': session.csrf,
-                'x-actl-via': 'click'}, body: JSON.stringify({via: 'click', viewer: true})});
+                'content-type': 'application/json', 'x-orberad-csrf': session.csrf,
+                'x-orberad-via': 'click'}, body: JSON.stringify({via: 'click', viewer: true})});
               return (await answer.json()).link;
             }"""
         )

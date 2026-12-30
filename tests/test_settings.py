@@ -6,9 +6,9 @@ import os
 from pathlib import Path
 
 import pytest
-from agentctl_core.testing import plugins, web
+from orberad.testing import plugins, web
 
-from actl_voice.schema import FILE_ONLY
+from orberad_voice.schema import FILE_ONLY
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -28,8 +28,8 @@ def test_every_address_key_program_and_limit_is_file_only() -> None:
 
 @pytest.mark.parametrize("args", [(), ("--fixture",)], ids=["real", "fixture"])
 def test_the_web_cannot_set_them(args: tuple[str, ...]) -> None:
-    home = plugins.home_with(ROOT, Path(os.environ["ACTL_HOME"]))
-    with web.ServerProcess(*args, env={"ACTL_HOME": str(home)}) as server:
+    home = plugins.home_with(ROOT, Path(os.environ["ORBERAD_HOME"]))
+    with web.ServerProcess(*args, env={"ORBERAD_HOME": str(home)}) as server:
         session = web.pair(server.url, server.pair_link)
         for name, rule in FILE_ONLY.items():
             value = rule["enum"][-1] if "enum" in rule else VALUES[rule["type"]]

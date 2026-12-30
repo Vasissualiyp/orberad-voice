@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from actl_voice import phantoms
+from orberad_voice import phantoms
 
 
 def test_segments_are_joined() -> None:

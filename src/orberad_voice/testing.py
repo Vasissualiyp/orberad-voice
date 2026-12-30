@@ -20,9 +20,9 @@ from collections.abc import Sequence
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Literal
 
-from actl_voice.errors import VoiceError
-from actl_voice.stt import SttStatus, Transcript
-from actl_voice.tts import Speech, TtsStatus
+from orberad_voice.errors import VoiceError
+from orberad_voice.stt import SttStatus, Transcript
+from orberad_voice.tts import Speech, TtsStatus
 
 SENTENCE = "the quick test sentence"
 STT_PATH = "/v1/audio/transcriptions"

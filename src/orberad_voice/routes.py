@@ -7,13 +7,13 @@ import re
 from collections.abc import Callable
 from typing import Any
 
-from agentctl_core.kernel.contrib import Policy, Route
-from agentctl_core.web.http import Request, Response
+from orberad.kernel.contrib import Policy, Route
+from orberad.web.http import Request, Response
 
-from actl_voice.config import Limits
-from actl_voice.errors import VoiceError
-from actl_voice.stt import Priority, SttClient
-from actl_voice.tts import TtsClient
+from orberad_voice.config import Limits
+from orberad_voice.errors import VoiceError
+from orberad_voice.stt import Priority, SttClient
+from orberad_voice.tts import TtsClient
 
 MAX_MIME = 80
 MAX_MS = 10_000_000

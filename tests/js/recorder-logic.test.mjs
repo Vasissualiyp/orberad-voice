@@ -17,7 +17,7 @@ import {
   spaced,
   supported,
   transcribePath,
-} from '../../src/actl_voice/static/logic/recorder-logic.js';
+} from '../../src/orberad_voice/static/logic/recorder-logic.js';
 
 const at = (s, t0 = 0) => ({ s, t0, why: '', by: 'button' });
 
@@ -170,8 +170,8 @@ test('keyAction', () => {
 test('the microphone says where the audio goes', () => {
   assert.equal(micTitle(''), 'Dictate (v)');
   assert.equal(
-    micTitle('the computer that runs agentctl'),
-    'Dictate (v): audio stays on the computer that runs agentctl',
+    micTitle('the computer that runs Orberad'),
+    'Dictate (v): audio stays on the computer that runs Orberad',
   );
   assert.equal(micTitle('your own network'), 'Dictate (v): audio goes to your own network');
   assert.equal(
@@ -182,7 +182,7 @@ test('the microphone says where the audio goes', () => {
 
 test('the recording line names a remote place only', () => {
   assert.equal(whereWord(''), '');
-  assert.equal(whereWord('the computer that runs agentctl'), '');
+  assert.equal(whereWord('the computer that runs Orberad'), '');
   assert.equal(whereWord('your own network'), '');
   assert.equal(whereWord('OpenAI (api.openai.com)'), 'to OpenAI');
   assert.equal(whereWord('speech.example.com'), 'to speech.example.com');

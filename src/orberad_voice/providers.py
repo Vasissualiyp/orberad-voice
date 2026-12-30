@@ -15,11 +15,11 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
-from actl_voice import audio as audio_format
+from orberad_voice import audio as audio_format
 
 CUSTOM = "custom"  # an OpenAI-shaped server at an address the person gives
 # read on phones and other computers too: "this computer" would name the wrong one there
-HERE = "the computer that runs agentctl"
+HERE = "the computer that runs Orberad"
 NEARBY = "your own network"
 OPENAI_SPEECH_ENDS = (
     "OpenAI ends its speech models (tts-1, tts-1-hd, gpt-4o-mini-tts) on 6 January 2027; "

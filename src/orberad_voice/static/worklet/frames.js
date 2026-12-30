@@ -26,4 +26,4 @@ class Frames extends AudioWorkletProcessor {
   }
 }
 
-registerProcessor('actl-voice-frames', Frames);
+registerProcessor('orberad-voice-frames', Frames);

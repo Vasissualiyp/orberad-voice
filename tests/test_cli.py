@@ -6,24 +6,24 @@ import sys
 from pathlib import Path
 
 import pytest
-from agentctl_core import entry
-from agentctl_core.agents import rails
+from orberad import entry
+from orberad.agents import rails
 
-from actl_voice.testing import (
+from fakeservers import closed_port_url
+from orberad_voice.testing import (
     DEEPGRAM_STT_PATH,
     DEEPGRAM_TTS_PATH,
     STT_PATH,
     FakeSpeechServer,
     tone_wav,
 )
-from fakeservers import closed_port_url
 
 
 @pytest.fixture(autouse=True)
 def person(monkeypatch):
     """The tests may run inside an agent, which may not use the command: they stand in for the
     person."""
-    monkeypatch.setenv("ACTL_CONTRIB", "actl_voice:contributor")
+    monkeypatch.setenv("ORBERAD_CONTRIB", "orberad_voice:contributor")
     monkeypatch.setattr(rails, "_under_harness", lambda pid, proc: False)
 
 
@@ -34,7 +34,7 @@ def fake():
 
 
 def _configure(tmp_path: Path, **values) -> None:
-    folder = tmp_path / "actl" / "config"
+    folder = tmp_path / "orberad" / "config"
     folder.mkdir(parents=True, exist_ok=True)
     lines = [f"{name} = {json.dumps(value)}" for name, value in values.items()]
     (folder / "config.toml").write_text("\n".join(["[plugins.voice]", *lines]) + "\n")
@@ -135,7 +135,7 @@ def test_check_says_where_and_what_to_look_at(tmp_path, fake, capsys, monkeypatc
     assert entry.main(["voice", "check"]) == 1
     out = capsys.readouterr().out
     assert (
-        "stt: fail [groq, the computer that runs agentctl] (the speech service refused the key); "
+        "stt: fail [groq, the computer that runs Orberad] (the speech service refused the key); "
         "look at stt_key_file or stt_key_env" in out
     )
     assert "tts: fail [elevenlabs] (not usable, see the problems)" in out

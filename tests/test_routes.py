@@ -4,12 +4,12 @@ import json
 import threading
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.testing.web import InProcessServer
+from orberad.kernel.clock import FakeClock
+from orberad.testing.web import InProcessServer
 
-from actl_voice import contributor
-from actl_voice.testing import STT_PATH, TTS_PATH, FakeSpeechServer, webm_like
 from fakeservers import closed_port_url
+from orberad_voice import contributor
+from orberad_voice.testing import STT_PATH, TTS_PATH, FakeSpeechServer, webm_like
 
 AUDIO = webm_like()
 BINARY = {"content-type": "application/octet-stream"}
@@ -61,9 +61,9 @@ def test_state(server) -> None:
         "voices": [],
         "default_voice": "",
         "stt_provider": "custom",
-        "stt_destination": "the computer that runs agentctl",
+        "stt_destination": "the computer that runs Orberad",
         "tts_provider": "custom",
-        "tts_destination": "the computer that runs agentctl",
+        "tts_destination": "the computer that runs Orberad",
         "stt_down_s": 0.0,
         "tts_down_s": 0.0,
     }
@@ -85,7 +85,7 @@ def test_viewer_and_csrf(server, fake) -> None:
     assert _upload(viewer).status == 403
     session = server.session()
     headers = {**session.headers(), **BINARY}
-    del headers["x-actl-csrf"]
+    del headers["x-orberad-csrf"]
     assert session.raw("POST", TRANSCRIBE, AUDIO, headers).status == 403
     assert fake.requests == []
 

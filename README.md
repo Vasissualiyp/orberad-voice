@@ -1,6 +1,6 @@
-# actl-voice
+# orberad-voice
 
-Dictate into the message box of any agent of [agentctl-core](https://github.com/Vasissualiyp/agentctl-core). Your speech goes only to the
+Dictate into the message box of any agent of [Orberad](https://github.com/Vasissualiyp/orberad). Your speech goes only to the
 speech server or provider you choose.
 
 <img src="docs/screenshots/recording.png" width="800" alt="A chat with an agent while dictating: the stop button, the recording time and level, and Cancel">
@@ -13,29 +13,29 @@ speech server or provider you choose.
 - An optional grey **live preview** while you speak.
 - **Gestures** (per device, all off by default): a double finger snap, clap or knock ends a
   dictation; on a computer a double clap can start one.
-- **Speech services** for other plugins, such as [actl-voice-notes](https://github.com/Vasissualiyp/actl-voice-notes): speech
+- **Speech services** for other plugins, such as [orberad-voice-notes](https://github.com/Vasissualiyp/orberad-voice-notes): speech
   to text, text to speech.
 
 ## What you need
 
-- [agentctl-core](https://github.com/Vasissualiyp/agentctl-core) with plugin interface 1.12 or newer (below 2).
+- [Orberad](https://github.com/Vasissualiyp/orberad) with plugin interface 1.12 or newer (below 2).
 - Something that turns speech into text: a server of your own with an OpenAI-shaped
   `/v1/audio/transcriptions` endpoint, or an account and key at a hosted provider.
 - Optionally the same for text to speech.
 - A browser with a microphone, on a page served over HTTPS or from `localhost`: browsers give the
   microphone to no other page.
-- Optional: a command-line audio player, only for `actl voice say --play`.
+- Optional: a command-line audio player, only for `orberad voice say --play`.
 
 The plugin ships no speech server, downloads and starts nothing, and sends nothing until you choose
 where. No other plugin is needed.
 
 ## Install
 
-1. [Install agentctl-core](https://github.com/Vasissualiyp/agentctl-core#install).
+1. [Install Orberad](https://github.com/Vasissualiyp/orberad#install).
 2. Add the plugin:
 
    ```sh
-   actl plugin add https://github.com/Vasissualiyp/actl-voice
+   orberad plugin add https://github.com/Vasissualiyp/orberad-voice
    ```
 
 3. Say where speech goes, in `config.toml`. A server on the same computer:
@@ -47,30 +47,30 @@ where. No other plugin is needed.
 
    How to run such a server (whisper.cpp, speaches, Kokoro), the hosted providers and what each of
    them does with your data: [docs/speech-servers.md](docs/speech-servers.md).
-4. Restart the server: `actl web restart`.
-5. See that it works: open a chat. A microphone stands beside the message box. `actl voice check`
+4. Restart the server: `orberad web restart`.
+5. See that it works: open a chat. A microphone stands beside the message box. `orberad voice check`
    says what is wrong otherwise (it sends a test tone and sentence; a remote provider may charge).
 
 ### From a checkout
 
-Name the folder in the config file in place of `actl plugin add`, then restart the server:
+Name the folder in the config file in place of `orberad plugin add`, then restart the server:
 
 ```toml
 [plugins]
-paths = ["~/src/actl-voice"]
+paths = ["~/src/orberad-voice"]
 ```
 
 ### Update, switch off, remove
 
 ```sh
-actl plugin update voice      # for a plugin added from git
-actl plugin disable voice     # `actl plugin enable voice` turns it on again
-actl plugin remove voice      # keeps your settings; --purge deletes its stored data too
-actl web restart                    # after any of these
+orberad plugin update voice      # for a plugin added from git
+orberad plugin disable voice     # `orberad plugin enable voice` turns it on again
+orberad plugin remove voice      # keeps your settings; --purge deletes its stored data too
+orberad web restart                    # after any of these
 ```
 
 A checkout named in `[plugins] paths` is updated with `git pull` and removed by taking it out of the
-file. More: [plugins in agentctl-core](https://github.com/Vasissualiyp/agentctl-core/blob/main/docs/plugins.md).
+file. More: [plugins in Orberad](https://github.com/Vasissualiyp/orberad/blob/main/docs/plugins.md).
 
 ## Use it
 
@@ -96,9 +96,9 @@ short tone.
 From the command line (not inside an agent):
 
 ```sh
-actl voice check                      # try both; a remote provider may charge for it
-actl voice transcribe recording.wav
-actl voice say "the quick test sentence" -o sentence.mp3
+orberad voice check                      # try both; a remote provider may charge for it
+orberad voice transcribe recording.wav
+orberad voice say "the quick test sentence" -o sentence.mp3
 ```
 
 `transcribe` takes `--language CODE`; `say` takes `--voice NAME` and needs `-o FILE` or `--play`. `--json`
@@ -134,7 +134,7 @@ where your audio goes, what is sent with it, what runs, or how much the server t
 | `max_bytes` | largest recording (100000 to 25000000) | 8000000 | config.toml only |
 | `slots` | transcriptions at once (1 to 8) | 2 | config.toml only |
 | `phantoms_extra` | more phrases to drop from transcripts | `[]` | config.toml only |
-| `player` | argv that plays audio from stdin, for `actl voice say --play` | `[]` | config.toml only |
+| `player` | argv that plays audio from stdin, for `orberad voice say --play` | `[]` | config.toml only |
 | `stt_language` | language code; empty = the server detects it | empty | web or config.toml |
 | `stt_prompt` | words that help recognition | empty | web or config.toml |
 | `stt_timeout_s` | 5 to 300 | 60 | web or config.toml |
@@ -142,7 +142,7 @@ where your audio goes, what is sent with it, what runs, or how much the server t
 | `tts_timeout_s` | 2 to 30 | 5 | web or config.toml |
 | `live_preview` | grey preview while dictating (more requests) | off | web or config.toml |
 
-A key is never sent over plain `http` except to the computer that runs agentctl (a loopback
+A key is never sent over plain `http` except to the computer that runs Orberad (a loopback
 address), preset or not.
 
 Device settings (Settings, "this device"; kept in the browser):
@@ -162,14 +162,14 @@ turn that off, choose another level for `end_clap` and then "off".
 - Neither audio nor text is stored, logged, or written to the audit log or journal.
 - Text to be spoken is redacted of things that look like secrets before it leaves.
 - Only the owner's devices may use the routes; a viewer sees no microphone; agents cannot use them,
-  and the `actl voice` commands refuse to run inside an agent.
+  and the `orberad voice` commands refuse to run inside an agent.
 - Server addresses and key references come from the config file only. Redirects are refused and
   proxy variables ignored.
 - The microphone is released as soon as a recording ends, is cancelled or the page is left.
 
 ## Troubleshooting
 
-- `actl voice check` says what is wrong with the configuration, where speech goes, whether it
+- `orberad voice check` says what is wrong with the configuration, where speech goes, whether it
   answers and which setting to look at. It sends a one second tone and one test sentence, which
   a remote provider may charge for.
 - "The speech service refused the key": the key file or variable, or the key's rights there.
@@ -193,11 +193,11 @@ turn that off, choose another level for `end_clap` and then "off".
 Declare `optional = ("voice",)` and ask for a service with a version range.
 
 - Python: `voice.stt` 1.1 (`transcribe(audio, ...)`, `status()`, `available()`) and `voice.tts`
-  1.1 (`speak(text, ...)`), errors as `actl_voice.errors.VoiceError` with a stable `code`
+  1.1 (`speak(text, ...)`), errors as `orberad_voice.errors.VoiceError` with a stable `code`
   (`quota`, `model` and `refused` say that asking again will not help). `status()` names the
   `provider` and the `destination` in words. Use these services; keep no speech settings of your
   own.
-- Python tests: `actl_voice.testing` has `FakeStt`, `FakeTts`, `FakeSpeechServer` and generated
+- Python tests: `orberad_voice.testing` has `FakeStt`, `FakeTts`, `FakeSpeechServer` and generated
   test sounds.
 - Browser: `voice.recorder` 1.0 (`toggle(target)`, `utterance()`, `mount(host, target)`,
   `subscribe(fn)`), `voice.speaker` 1.0 (`speak(text)`, `stop()`), `voice.matcher` 1.0
@@ -206,14 +206,14 @@ Declare `optional = ("voice",)` and ask for a service with a version range.
 
 ## Development
 
-In a fresh clone, with agentctl-core installed with its `[dev]` extra in the active environment:
+In a fresh clone, with Orberad installed with its `[dev]` extra in the active environment:
 
     python -m pytest                      # everything, browser tests included
     python -m pytest -m "not e2e"         # without a browser
     node --test tests/js/*.test.mjs       # the browser logic
 
-`ACTL_CORE=/path/to/agentctl-core scripts/check full` adds the linters; core's checkout must have
-`.venv` and `node_modules`. `actl plugin check .` checks the tree.
+`ORBERAD_CORE=/path/to/orberad scripts/check full` adds the linters; core's checkout must have
+`.venv` and `node_modules`. `orberad plugin check .` checks the tree.
 
 ## Licence
 

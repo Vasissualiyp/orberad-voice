@@ -13,7 +13,7 @@ import {
   hintText,
   levelOf,
   stripGestureNoise,
-} from '../../src/actl_voice/static/logic/gestures-logic.js';
+} from '../../src/orberad_voice/static/logic/gestures-logic.js';
 import { RATE, clap, click, frames, hiss, hum, knock, snap, voice } from './synth.mjs';
 
 /** The results of a detector over a synthetic recording, as "kind count" words. */

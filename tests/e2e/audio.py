@@ -10,7 +10,7 @@ import wave
 from collections.abc import Sequence
 from pathlib import Path
 
-from actl_voice.testing import bursts_wav, silence_wav, tone_wav
+from orberad_voice.testing import bursts_wav, silence_wav, tone_wav
 
 RATE = 48000
 

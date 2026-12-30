@@ -8,9 +8,10 @@ import logging
 
 import pytest
 
-from actl_voice import config, providers
-from actl_voice.errors import VoiceError
-from actl_voice.testing import (
+from fakeservers import clients, closed_port_url
+from orberad_voice import config, providers
+from orberad_voice.errors import VoiceError
+from orberad_voice.testing import (
     DEEPGRAM_STT_PATH,
     DEEPGRAM_TTS_PATH,
     ELEVENLABS_STT_PATH,
@@ -19,7 +20,6 @@ from actl_voice.testing import (
     FakeSpeechServer,
     webm_like,
 )
-from fakeservers import clients, closed_port_url
 
 AUDIO = webm_like()
 KEY = "made-up-provider-key"
@@ -414,7 +414,7 @@ def test_a_refusal_does_not_count_as_up(server) -> None:
 
 def test_neither_the_key_nor_the_server_text_gets_out(server, caplog) -> None:
     caplog.set_level(logging.DEBUG)
-    caplog.set_level(logging.DEBUG, logger="actl")
+    caplog.set_level(logging.DEBUG, logger="orberad")
     said = "words of the server"
     stt = _stt(server, "openai")
     errors = []
@@ -429,10 +429,10 @@ def test_neither_the_key_nor_the_server_text_gets_out(server, caplog) -> None:
 @pytest.mark.parametrize(
     ("url", "words"),
     [
-        ("http://127.0.0.1:8178/x", "the computer that runs agentctl"),
-        ("http://localhost/x", "the computer that runs agentctl"),
-        ("http://[::1]:8/x", "the computer that runs agentctl"),
-        ("http://[::ffff:127.0.0.1]/x", "the computer that runs agentctl"),
+        ("http://127.0.0.1:8178/x", "the computer that runs Orberad"),
+        ("http://localhost/x", "the computer that runs Orberad"),
+        ("http://[::1]:8/x", "the computer that runs Orberad"),
+        ("http://[::ffff:127.0.0.1]/x", "the computer that runs Orberad"),
         ("http://192.0.2.10/x", "your own network"),
         ("http://198.51.100.7/x", "your own network"),
         ("http://[fd00::5]/x", "your own network"),
@@ -453,7 +453,7 @@ def test_destination(url: str, words: str) -> None:
 
 def test_an_overridden_preset_names_the_address_in_use(server) -> None:
     stt = _stt(server, "openai")
-    assert stt.status().destination == "the computer that runs agentctl"
+    assert stt.status().destination == "the computer that runs Orberad"
     elsewhere = {"stt_provider": "openai", "stt_url": "https://example.com/v1", "stt_key_env": "K"}
     assert clients(elsewhere, environ=ENV)[0].status().destination == "example.com"
     off, silent = clients({})

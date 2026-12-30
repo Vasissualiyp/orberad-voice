@@ -5,9 +5,9 @@ import time
 
 import pytest
 
-from actl_voice import http as transport
-from actl_voice.testing import STT_PATH, FakeSpeechServer
 from fakeservers import closed_port_url, trickle
+from orberad_voice import http as transport
+from orberad_voice.testing import STT_PATH, FakeSpeechServer
 
 
 def _post(url: str, timeout_s: float = 5.0, max_answer: int = 100_000) -> transport.Answer:

@@ -4,12 +4,12 @@ import ast
 import logging
 from pathlib import Path
 
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing.web import InProcessServer
+from orberad.kernel.paths import Paths
+from orberad.testing.web import InProcessServer
 
-import actl_voice
-from actl_voice import contributor
-from actl_voice.testing import STT_PATH, FakeSpeechServer, webm_like
+import orberad_voice
+from orberad_voice import contributor
+from orberad_voice.testing import STT_PATH, FakeSpeechServer, webm_like
 
 HEARD = "zebra quartz dictation"
 SPOKEN = "violet harbour reply"
@@ -20,7 +20,7 @@ MARK = b"AUDIOMARKER"
 def test_nothing_said_or_secret_is_kept(monkeypatch, caplog) -> None:
     monkeypatch.setenv("VOICE_TEST_KEY", KEY)
     caplog.set_level(logging.DEBUG)
-    caplog.set_level(logging.DEBUG, logger="actl")
+    caplog.set_level(logging.DEBUG, logger="orberad")
     audio = webm_like() + MARK * 3
     with FakeSpeechServer() as fake:
         voice = {
@@ -52,7 +52,7 @@ def test_nothing_said_or_secret_is_kept(monkeypatch, caplog) -> None:
 
 
 def test_only_the_command_line_prints() -> None:
-    package = Path(actl_voice.__file__).parent
+    package = Path(orberad_voice.__file__).parent
     for source in package.rglob("*.py"):
         if source.name == "cli.py":
             continue

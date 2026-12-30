@@ -4,7 +4,7 @@ import os
 
 import pytest
 
-from actl_voice import config
+from orberad_voice import config
 
 SECRET = "made-up-key-0123"
 

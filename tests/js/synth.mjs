@@ -1,8 +1,8 @@
 // Synthetic microphone frames: room noise plus events made by formula. The snap, clap and knock
-// have the shapes of actl_voice.testing.bursts_wav: a snap is a high-pass noise burst (4 ms rise,
+// have the shapes of orberad_voice.testing.bursts_wav: a snap is a high-pass noise burst (4 ms rise,
 // gone within 25 ms), a clap 60 ms of 300-3000 Hz noise, a knock 80 ms of decaying 150 Hz.
 
-import { FRAME } from '../../src/actl_voice/static/logic/gestures-logic.js';
+import { FRAME } from '../../src/orberad_voice/static/logic/gestures-logic.js';
 
 export const RATE = 48000;
 export const FRAME_MS = (FRAME * 1000) / RATE;

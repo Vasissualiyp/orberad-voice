@@ -15,7 +15,7 @@ dependencies = []
 
 [system]
 commands = [
-  { name = "a command-line audio player", reason = "only for `actl voice say --play` (set [plugins.voice] player)", optional = true },
+  { name = "a command-line audio player", reason = "only for `orberad voice say --play` (set [plugins.voice] player)", optional = true },
 ]
 services = [
   { name = "speech-to-text: own OpenAI-shaped server (stt_url) or a provider key (stt_provider)", reason = "turns dictated audio into text; without it there is no microphone", optional = true },
@@ -31,11 +31,11 @@ network = [
 ]
 files = [
   "reads the key files named by stt_key_file / tts_key_file (must be 0600 or 0400)",
-  "writes only the file named by `actl voice say -o FILE`; stores nothing else",
+  "writes only the file named by `orberad voice say -o FILE`; stores nothing else",
 ]
 programs = [
-  "the argv of [plugins.voice] player, only for `actl voice say --play`",
+  "the argv of [plugins.voice] player, only for `orberad voice say --play`",
 ]
 
 [entry]
-python = "actl_voice:contributor"
+python = "orberad_voice:contributor"

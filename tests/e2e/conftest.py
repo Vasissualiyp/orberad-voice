@@ -13,11 +13,11 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.testing import browser, plugins, web
-from agentctl_core.web.fixture import agent_refs
+from orberad.testing import browser, plugins, web
+from orberad.web.fixture import agent_refs
 from playwright.sync_api import sync_playwright
 
-from actl_voice.testing import FakeSpeechServer
+from orberad_voice.testing import FakeSpeechServer
 
 from . import audio
 
@@ -51,7 +51,7 @@ _COUNT = """(() => {
 def device_settings(**values: Any) -> str:
     """An init script that sets this device's voice settings before the page starts."""
     body = json.dumps(json.dumps(values))
-    return f"localStorage.setItem('actl.settings.voice', {body});"
+    return f"localStorage.setItem('orberad.settings.voice', {body});"
 
 
 @dataclass
@@ -96,7 +96,7 @@ def speech() -> Iterator[FakeSpeechServer]:
 
 
 def configure(home: Path, speech: FakeSpeechServer, stt: bool = True) -> Path:
-    """An ACTL_HOME that loads this tree and names the stand-in speech server."""
+    """An ORBERAD_HOME that loads this tree and names the stand-in speech server."""
     lines = ["[plugins.voice]", f'tts_url = "{speech.url_tts}"']
     if stt:
         lines.append(f'stt_url = "{speech.url_stt}"')
@@ -136,9 +136,9 @@ def voice(tmp_path: Path, speech: FakeSpeechServer) -> Iterator[Callable[..., An
     ) -> Iterator[Voice]:
         nonlocal runs
         runs += 1
-        home = configure(tmp_path / f"actl{runs}", speech, stt)
+        home = configure(tmp_path / f"orberad{runs}", speech, stt)
         heard = audio.write(tmp_path, f"heard{runs}", wav or audio.speech())
-        env = {"ACTL_HOME": str(home)}
+        env = {"ORBERAD_HOME": str(home)}
         with (
             web.ServerProcess("--fixture", "--seed", "0", env=env) as server,
             sync_playwright() as p,

@@ -8,10 +8,10 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
-from agentctl_core import agents
-from agentctl_core.agents import records
-from agentctl_core.model.types import Actor, StartSpec
-from agentctl_core.testing import browser, web
+from orberad import agents
+from orberad.agents import records
+from orberad.model.types import Actor, StartSpec
+from orberad.testing import browser, web
 from playwright.sync_api import expect, sync_playwright
 
 from . import audio
@@ -25,7 +25,7 @@ def agent(
     real_tmux_bin: str, speech, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> Iterator[str]:
     """The reference of a fake agent in the home that also loads the plugin."""
-    configure(Path(os.environ["ACTL_HOME"]), speech)
+    configure(Path(os.environ["ORBERAD_HOME"]), speech)
     monkeypatch.setattr(records, "_current", None)  # built from this test's environment
     context = records.context()
     try:

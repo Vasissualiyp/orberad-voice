@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { createDeviceSettings } from '../../src/actl_voice/static/services/devicesettings.js';
-import { createStatus } from '../../src/actl_voice/static/services/status.js';
-import { createTransport } from '../../src/actl_voice/static/services/transport.js';
-import { openCapture } from '../../src/actl_voice/static/services/capture.js';
+import { createDeviceSettings } from '../../src/orberad_voice/static/services/devicesettings.js';
+import { createStatus } from '../../src/orberad_voice/static/services/status.js';
+import { createTransport } from '../../src/orberad_voice/static/services/transport.js';
+import { openCapture } from '../../src/orberad_voice/static/services/capture.js';
 import { createClock, createSdk, createStorage } from './fakes.mjs';
 
 test('a refused state is off', async () => {
@@ -58,8 +58,8 @@ test('device settings: defaults, localStorage, subscribers', () => {
   settings.subscribe((values) => (seen = values));
   settings.set({ end_snap: 'high', send_after_gesture: false });
   assert.equal(seen.end_snap, 'high');
-  assert.equal(JSON.parse(storage.getItem('actl.x.voice.device')).end_snap, 'high');
-  storage.setItem('actl.x.voice.device', 'not json');
+  assert.equal(JSON.parse(storage.getItem('orberad.x.voice.device')).end_snap, 'high');
+  storage.setItem('orberad.x.voice.device', 'not json');
   assert.equal(settings.get().end_snap, 'off');
 });
 

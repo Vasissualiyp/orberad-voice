@@ -3,10 +3,10 @@ from __future__ import annotations
 import threading
 
 import pytest
-from agentctl_core.kernel.clock import FakeClock
+from orberad.kernel.clock import FakeClock
 
-from actl_voice.health import Health
-from actl_voice.slots import Busy, PrioritySlots
+from orberad_voice.health import Health
+from orberad_voice.slots import Busy, PrioritySlots
 
 
 def test_unreachable_is_down_for_a_minute() -> None:

@@ -8,10 +8,10 @@ import threading
 from collections.abc import Iterator
 from typing import Any
 
-from actl_voice import config
-from actl_voice.stt import SttClient
-from actl_voice.testing import FakeSpeechServer
-from actl_voice.tts import TtsClient
+from orberad_voice import config
+from orberad_voice.stt import SttClient
+from orberad_voice.testing import FakeSpeechServer
+from orberad_voice.tts import TtsClient
 
 
 def closed_port_url(path: str = "/v1/audio/transcriptions") -> str:

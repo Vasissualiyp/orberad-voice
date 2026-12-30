@@ -8,19 +8,19 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.contrib import (
+from orberad.kernel.contrib import (
     AssetBundle,
     CliCommand,
     RateCategory,
     SettingsSchema,
     SseEvent,
 )
-from agentctl_core.kernel.types import Event
+from orberad.kernel.types import Event
 
-from actl_voice import config, routes
-from actl_voice.schema import DEVICE_SCHEMA, server_schema
-from actl_voice.stt import SttClient
-from actl_voice.tts import TtsClient
+from orberad_voice import config, routes
+from orberad_voice.schema import DEVICE_SCHEMA, server_schema
+from orberad_voice.stt import SttClient
+from orberad_voice.tts import TtsClient
 
 RATES = {"voice": 40, "voice-preview": 30, "voice-speak": 120}
 STATIC = Path(__file__).resolve().parent / "static"
@@ -100,7 +100,7 @@ class Voice:
             CliCommand(
                 "voice",
                 "speech to text and text to speech checks",
-                "actl_voice.cli:COMMAND",
+                "orberad_voice.cli:COMMAND",
                 inside_agent="refuse",
             ),
         )

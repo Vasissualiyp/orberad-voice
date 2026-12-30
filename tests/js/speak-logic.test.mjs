@@ -9,7 +9,7 @@ import {
   sentences,
   start,
   toFetch,
-} from '../../src/actl_voice/static/logic/speak-logic.js';
+} from '../../src/orberad_voice/static/logic/speak-logic.js';
 
 test('sentences splits after punctuation and drops what is not for reading', () => {
   assert.deepEqual(sentences('One. Two! Three? Four… five'), [

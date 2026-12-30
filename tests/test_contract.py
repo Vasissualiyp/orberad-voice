@@ -4,21 +4,21 @@ import os
 from pathlib import Path
 
 import pytest
-from agentctl_core import builtin, entry
-from agentctl_core.kernel import config as core_config
-from agentctl_core.kernel.boot import boot
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import plugins
+from orberad import builtin, entry
+from orberad.kernel import config as core_config
+from orberad.kernel.boot import boot
+from orberad.kernel.paths import Paths
+from orberad.testing import plugins
 
-from actl_voice import config
-from actl_voice.schema import DEVICE_SCHEMA, FILE_ONLY, SERVER_SCHEMA, server_schema
+from orberad_voice import config
+from orberad_voice.schema import DEVICE_SCHEMA, FILE_ONLY, SERVER_SCHEMA, server_schema
 
-ENTRY = "actl_voice:contributor"
+ENTRY = "orberad_voice:contributor"
 
 
 @pytest.fixture
 def booted(monkeypatch):
-    monkeypatch.setenv("ACTL_CONTRIB", ENTRY)
+    monkeypatch.setenv("ORBERAD_CONTRIB", ENTRY)
     paths = Paths.from_env()
     paths.ensure()
     data = core_config.load(paths)
@@ -71,7 +71,7 @@ def test_asset_files_exist(booted) -> None:
 
 
 def test_help_lists_the_subcommands(monkeypatch, capsys) -> None:
-    monkeypatch.setenv("ACTL_CONTRIB", ENTRY)
+    monkeypatch.setenv("ORBERAD_CONTRIB", ENTRY)
     assert entry.main(["voice", "--help"]) == 0
     text = capsys.readouterr().out
     for name in ("transcribe", "say", "check"):

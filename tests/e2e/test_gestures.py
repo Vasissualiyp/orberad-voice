@@ -109,5 +109,5 @@ def test_a_double_clap_starts_and_the_chip_turns_it_off(voice) -> None:
         expect(chip).to_be_visible()
         chip.click()
         expect(chip).to_be_hidden()
-        stored = found.page.evaluate("localStorage.getItem('actl.settings.voice')")
+        stored = found.page.evaluate("localStorage.getItem('orberad.settings.voice')")
         assert '"clap_start":"off"' in stored

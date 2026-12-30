@@ -4,7 +4,7 @@
 import { levelOf } from '../logic/gestures-logic.js';
 
 const OWNER = 'voice';
-const KEY = 'actl.x.voice.device';
+const KEY = 'orberad.x.voice.device';
 
 /** While clap start is on and no ending clap was ever chosen, the same gesture ends. */
 function endClap(kept) {

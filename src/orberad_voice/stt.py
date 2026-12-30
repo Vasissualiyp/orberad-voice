@@ -12,16 +12,16 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any, Literal
 
-from agentctl_core.kernel import log
-from agentctl_core.kernel.clock import SystemClock
+from orberad.kernel import log
+from orberad.kernel.clock import SystemClock
 
-from actl_voice import audio as audio_format
-from actl_voice import http as transport
-from actl_voice import phantoms, providers
-from actl_voice.config import LANGUAGE, Endpoint, Limits, VoiceConfig, one_line
-from actl_voice.errors import VoiceError
-from actl_voice.health import Health
-from actl_voice.slots import Busy, PrioritySlots
+from orberad_voice import audio as audio_format
+from orberad_voice import http as transport
+from orberad_voice import phantoms, providers
+from orberad_voice.config import LANGUAGE, Endpoint, Limits, VoiceConfig, one_line
+from orberad_voice.errors import VoiceError
+from orberad_voice.health import Health
+from orberad_voice.slots import Busy, PrioritySlots
 
 Priority = Literal["interactive", "preview", "background"]
 PRIORITIES = ("interactive", "preview", "background")

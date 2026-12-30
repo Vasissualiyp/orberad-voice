@@ -1,5 +1,7 @@
 # orberad-voice
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 Dictate into the message box of any agent of [Orberad](https://github.com/Vasissualiyp/orberad). Your speech goes only to the
 speech server or provider you choose.
 
